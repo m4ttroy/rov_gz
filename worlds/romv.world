@@ -2,6 +2,12 @@
 <sdf version="1.9">
   <world name="bluerov2_ping">
 
+    <physics name="10ms" type="ignored">
+        <max_step_size>0.004</max_step_size>
+        <real_time_factor>1.0</real_time_factor>
+        <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+
     <!-- Base Gazebo plugins -->
     <plugin
         filename="gz-sim-physics-system"
@@ -68,11 +74,6 @@
     <include>
       <uri>model://romv/rov_2</uri>
       <pose>0 -2 -2 0 0 0</pose>
-    </include>
-
-    <include>
-      <uri>model://axes</uri>
-      <pose>0 0 0.2 0 0 0</pose>
     </include>
 
   </world>

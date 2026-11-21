@@ -12,7 +12,7 @@
       <publish_link_pose>false</publish_link_pose>
       <publish_nested_model_pose>false</publish_nested_model_pose>
       <use_pose_vector_msg>false</use_pose_vector_msg>
-      <update_frequency>30</update_frequency>
+      <update_frequency>10</update_frequency>
     </plugin>
 
     <plugin
@@ -21,7 +21,7 @@
       <dimensions>3</dimensions>
       <odom_frame>rov_2/odom</odom_frame>
       <robot_base_frame>rov_2/base_link</robot_base_frame>
-      <odom_publish_frequency>50</odom_publish_frequency>
+      <odom_publish_frequency>10</odom_publish_frequency>
       <odom_topic>/model/rov_2/odometry</odom_topic>
     </plugin>
 
@@ -64,7 +64,7 @@
              to the ArduPilot body frame (x-forward, y-right, z-down) -->
         <pose>0 0 0 3.142 0 0</pose>
         <always_on>1</always_on>
-        <update_rate>1000.0</update_rate>
+        <update_rate>50.0</update_rate>
       </sensor>
 
     </link>
@@ -388,7 +388,7 @@
       <!-- Use a gpu_lidar sensor to emulate a Ping sonar sensor -->
       <sensor name='ping_sonar' type='gpu_lidar'>
         <always_on>1</always_on>
-        <update_rate>30</update_rate>
+        <update_rate>10</update_rate>
         <visualize>1</visualize>
         <topic>/model/rov_2/sonar</topic>
         <pose>0 0 0 0 1.571 0</pose>
@@ -434,7 +434,7 @@
       <fdm_addr>127.0.0.1</fdm_addr>
       <fdm_port_in>9022</fdm_port_in>
       <connectionTimeoutMaxCount>5</connectionTimeoutMaxCount>
-      <lock_step>1</lock_step>
+      <lock_step>0</lock_step>
 
       <!-- Transform from the Gazebo body frame (x-forward, y-left, z-up)
            to the ArduPilot body frame (x-forward, y-right, z-down) -->
