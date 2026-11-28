@@ -16,6 +16,26 @@ Please ensure that the following requirements have been met prior to installing 
 * [MAVROS](https://github.com/mavlink/mavros/blob/ros2/docs/installation.md)
 
 
+## Clone Repository
+The model of the ROV uses Github LFS & Gazebo Bridge to run the simulation
+
+~~~bash
+sudo apt update
+sudo apt install -y ros-jazzy-ros-gz-bridge  git-lfs
+
+git lfs install
+~~~
+
+Clone the repository and fetch the LFS file after
+~~~bash
+cd ~/your_ws/src
+git clone https://github.com/m4ttroy/rov_gz.git
+
+cd rov_gz
+git lfs pull
+~~~
+
+
 ## Running Gazebo Simulation
 
 A dedicated launch file have been created to run the prefered simulation
