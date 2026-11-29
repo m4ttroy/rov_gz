@@ -1,0 +1,53 @@
+<launch>
+  <arg name="use_sim" default="true" description="true: start the simulation from rov_sim and connect MAVROS to it"/>
+
+  <arg name="param_dir" default="$(find-pkg-share rov_gz)/config"/>
+  <arg name="param_file" default="sim/ardusupri.params"/>
+  <arg name="pluginlists_file" default="mavros/apm_pluginlists.yaml"/>
+  <arg name="apm_config_file" default="mavros/apm_config.yaml"/>
+  <arg name="mavros_param_file" default="mavros/mavros.yaml"/>
+  <arg name="slam_mavros_file" default="mavros/slam_to_mavros.yaml"/>
+
+  <!-- rov_sim -->
+  <arg name="world" default="ibvs_gz.world" description="World file inside rov_gz/worlds"/>
+  <arg name="world_name" default="ibvs_gz" description="World file name for auto FCU IMU Bridge"/>
+  <arg name="use_bridge" default="true" description="Start ros_gz_bridge and image relays"/>
+  <arg name="use_tf" default="true" description="Publish static TF for the D455 camera"/>
+  <arg name="instance" default="0" description="ArduSub instance ID"/>
+  <arg name="param_file" default="$(var param_dir)/sim/ardusupri.params" description="Extra ArduSub param file"/>
+  <arg name="camera_bridge_file" default="$(var param_dir)/sim/camera_bridge.yaml" description="camera GZ to ROS2 bridge"/>
+  <arg name="rov_bridge_file" default="$(var param_dir)/sim/supri_bridge.yaml" description="rov GZ to ROS2 bridge"/>
+  <arg name="use_map" default="false" description="Open the MAVProxy map"/>
+  <arg name="use_console" default="true" description="Open the MAVProxy console"/>
+
+  <arg name="sysid" default="1" description="MAVLink system ID of the vehicle"/>
+
+  <!-- rov_mavros -->
+  <arg name="sim_url" default="udp://:14550@" description="FCU url used when use_sim:=true"/>
+  <arg name="real_fc_url" default="serial:///dev/ttyACM0:921600" description="FCU url used when use_sim:=false"/>
+  <arg name="gcs_ip" default="192.168.2.1:14550" description="GCS IP"/>
+
+  <include file="$(find-pkg-share rov_gz)/launch/supri/supri_sim.launch.xml" if="$(var use_sim)">
+    <arg name="world" value="$(var world)"/>
+    <arg name="world_name" value="$(var world_name)"/>
+    <arg name="use_bridge" value="$(var use_bridge)"/>
+    <arg name="use_tf" value="$(var use_tf)"/>
+    <arg name="instance" value="$(var instance)"/>
+    <arg name="sysid" value="$(var sysid)"/>
+    <arg name="param_file" value="$(var param_file)"/>
+    <arg name="camera_bridge_file" value="$(var camera_bridge_file)"/>
+    <arg name="rov_bridge_file" value="$(var rov_bridge_file)"/>
+  </include>
+
+  <include file="$(find-pkg-share rov_gz)/launch/ibvs/rov_mavros.launch.xml">
+    <arg name="param_dir" value="$(var param_dir)"/>
+    <arg name="pluginlists_file" value="$(var pluginlists_file)"/>
+    <arg name="apm_config_file" value="$(var apm_config_file)"/>
+    <arg name="mavros_param_file" value="$(var mavros_param_file)"/>
+    <arg name="slam_mavros_file" value="$(var slam_mavros_file)"/>
+    <arg name="use_sim" value="$(var use_sim)"/>
+    <arg name="sim_url" value="$(var sim_url)"/>
+    <arg name="gcs_ip" value="$(var gcs_ip)"/>
+    <arg name="real_fc_url" value="$(var real_fc_url)"/>
+  </include>
+</launch>

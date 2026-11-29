@@ -1,0 +1,11 @@
+<launch>
+    <include file="$(find-pkg-share rov_gz)/launch/supri/gz_supri.launch.xml">
+        <arg name="instance" value="$(var instance)"/>
+        <arg name="sysid" value="$(var sysid)"/>
+        <arg name="param_file" value="$(var param_file)"/>
+        <arg name="camera_bridge_file" value="$(var camera_bridge_file)"/>
+        <arg name="rov_bridge_file" value="$(var rov_bridge_file)"/>
+    </include>
+    <include file="$(find-pkg-share rov_gz)/launch/supri/mav_supri.launch.xml"/>
+    <include file="$(find-pkg-share rov_gz)/launch/supri/d455_tf.launch.xml"/>
+</launch>
