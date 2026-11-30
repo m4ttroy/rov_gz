@@ -1,8 +1,8 @@
 <launch>
     <executable cmd="bash -c &quot;
-        source ~/venv-sitl/bin/activate &amp;&amp; 
-        cd ~/Ardusupri/ArduSub &amp;&amp; 
-        python ~/Ardusupri/Tools/autotest/sim_vehicle.py \
+        source ~/venv-ardupilot/bin/activate &amp;&amp; 
+        cd ~/ardupilot/ArduSub &amp;&amp; 
+        python ~/ardupilot/Tools/autotest/sim_vehicle.py \
             -v ArduSub \
             -f vectored \
             JSON \

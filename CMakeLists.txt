@@ -16,7 +16,7 @@ ament_auto_find_build_dependencies()
 ament_environment_hooks(hooks/setup.dsv)
 
 # ArduSub SITL build and configuration via waf
-set(ARDUSUPRI_DIR "$ENV{HOME}/Ardusupri")
+set(ARDUPILOT_DIR "$ENV{HOME}/ardupilot")
 
 option(BUILD_ARDUSUB_SITL "Build ArduSub SITL with waf" OFF)
 if(BUILD_ARDUSUB_SITL)
@@ -28,19 +28,19 @@ if(BUILD_ARDUSUB_SITL)
     message(FATAL_ERROR "Missing Python module 'empy'. Run ./setup.sh first.")
   endif()
 
-  if(NOT EXISTS "${ARDUSUPRI_DIR}/build/sitl/c4che/_cache.py")
+  if(NOT EXISTS "${ARDUPILOT_DIR}/build/sitl/c4che/_cache.py")
     execute_process(
       COMMAND python3 ./waf configure --board sitl
-      WORKING_DIRECTORY "${ARDUSUPRI_DIR}"
+      WORKING_DIRECTORY "${ARDUPILOT_DIR}"
       RESULT_VARIABLE WAF_CONFIGURE_RESULT)
     if(NOT WAF_CONFIGURE_RESULT EQUAL 0)
-      message(FATAL_ERROR "waf configure failed in ${ARDUSUPRI_DIR}")
+      message(FATAL_ERROR "waf configure failed in ${ARDUPILOT_DIR}")
     endif()
   endif()
 
   add_custom_target(build_ardusub ALL
     COMMAND python3 ./waf sub
-    WORKING_DIRECTORY "${ARDUSUPRI_DIR}"
+    WORKING_DIRECTORY "${ARDUPILOT_DIR}"
     USES_TERMINAL)
 endif()
 

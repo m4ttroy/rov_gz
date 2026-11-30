@@ -2,11 +2,9 @@
   <arg name="use_sim" default="true" description="true: start the simulation from rov_sim and connect MAVROS to it"/>
 
   <arg name="param_dir" default="$(find-pkg-share rov_gz)/config"/>
-  <arg name="param_file" default="sim/ardusupri.params"/>
-  <arg name="pluginlists_file" default="mavros/apm_pluginlists.yaml"/>
+  <arg name="pluginlists_file" default="mavros/apm_pluginlist.yaml"/>
   <arg name="apm_config_file" default="mavros/apm_config.yaml"/>
   <arg name="mavros_param_file" default="mavros/mavros.yaml"/>
-  <arg name="slam_mavros_file" default="mavros/slam_to_mavros.yaml"/>
 
   <!-- rov_sim -->
   <arg name="world" default="ibvs_gz.world" description="World file inside rov_gz/worlds"/>
@@ -44,7 +42,6 @@
     <arg name="pluginlists_file" value="$(var pluginlists_file)"/>
     <arg name="apm_config_file" value="$(var apm_config_file)"/>
     <arg name="mavros_param_file" value="$(var mavros_param_file)"/>
-    <arg name="slam_mavros_file" value="$(var slam_mavros_file)"/>
     <arg name="use_sim" value="$(var use_sim)"/>
     <arg name="sim_url" value="$(var sim_url)"/>
     <arg name="gcs_ip" value="$(var gcs_ip)"/>

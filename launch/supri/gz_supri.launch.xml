@@ -30,7 +30,7 @@
     <node pkg="topic_tools" exec="relay" name="right_ir_relay" output="screen"
           args="/camera/infra2/image_rect_raw /corrected/right/image_raw"/>
     <node pkg="ros_gz_bridge" exec="parameter_bridge" name="rov_bridge"  output="screen">
-      <param name="config_file" value="$(var rov_gz)/config/supri_bridge.yaml"/>
+      <param name="config_file" value="$(var rov_gz)/config/sim/supri_bridge.yaml"/>
     </node>
     <node pkg="ros_gz_bridge" exec="parameter_bridge" name="imu_bridge" 
           args="/world/$(var world_name)/model/supri_rov/link/base_link/sensor/imu_sensor/imu@sensor_msgs/msg/Imu[gz.msgs.IMU"
