@@ -4,8 +4,7 @@
         cd ~/ardupilot/ArduSub &amp;&amp; 
         python ~/ardupilot/Tools/autotest/sim_vehicle.py \
             -v ArduSub \
-            -f \
-            JSON \
+            -f JSON \
             -I 0 \
             -N \
             -L RATBeach \

@@ -7,7 +7,7 @@
             -f vectored \
             JSON \
             -L RATBeach \
-            --out=udp:127.0.0.1:14550 \
+            --out=udp:192.168.1.19:14550 \
             --console &quot;" 
         output="screen"
     />
