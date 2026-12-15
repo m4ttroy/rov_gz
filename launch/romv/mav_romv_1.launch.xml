@@ -8,7 +8,6 @@
             -I 1 \
             -N \
             -L RATBeach \
-            --out=udp:127.0.0.1:14560 \
             --console &quot;" 
         output="screen"
     />
@@ -16,7 +15,7 @@
     <timer period="10.0">
         <push-ros-namespace namespace="rov_1"/>
         <include file="$(find-pkg-share mavros)/launch/apm.launch">
-            <arg name="fcu_url" value="udp://:14560@"/>
+            <arg name="fcu_url" value="udp://127.0.0.1:14560@"/>
         </include>
     </timer>
 
